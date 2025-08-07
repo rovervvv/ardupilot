@@ -72,6 +72,8 @@
 #include <AC_PrecLand/AC_PrecLand_config.h>
 #include <AP_OpticalFlow/AP_OpticalFlow.h>
 #include <AP_Winch/AP_Winch_config.h>
+#include <AP_OpenMV/AP_OpenMV.h>
+
 
 // Configuration
 #include "defines.h"
@@ -251,6 +253,8 @@ private:
     RC_Channel *channel_pitch;
     RC_Channel *channel_throttle;
     RC_Channel *channel_yaw;
+
+    AP_OpenMV openmv{};
 
 #if HAL_LOGGING_ENABLED
     AP_Logger logger;
@@ -707,6 +711,7 @@ private:
     void rc_loop();
     void throttle_loop();
     void update_batt_compass(void);
+    void update_OpenMV(void);
     void loop_rate_logging();
     void ten_hz_logging_loop();
     void twentyfive_hz_logging();
