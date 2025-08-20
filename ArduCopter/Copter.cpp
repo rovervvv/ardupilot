@@ -525,7 +525,7 @@ void Copter::update_OpenMV(void)
     // simulation
     bool sim_openmv_new_data = false;
     static uint32_t last_sim_new_data_time_ms = 0;
-    if(control_mode != GUIDED) {
+    if(flightmode->mode_number() != Mode::Number::GUIDED) {
         last_sim_new_data_time_ms = millis();
         openmv.cx = 80;
         openmv.cy = 60;
@@ -552,7 +552,7 @@ void Copter::update_OpenMV(void)
     if(openmv.update() || sim_openmv_new_data) {
         Log_Write_OpenMV();
 
-        if(control_mode != GUIDED)
+        if(flightmode->mode_number() != GUIDED)
             return;
 
         int16_t target_body_frame_y = (int16_t)openmv.cx - 80;  // QQVGA 160 * 120
