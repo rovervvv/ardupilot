@@ -38,7 +38,7 @@ void Copter::Log_Write_OpenMV()
         cx              : openmv.cx,
         cy              : openmv.cy
     };
-    DataFlash.WriteBlock(&pkt, sizeof(pkt));
+    logger.WriteBlock(&pkt, sizeof(pkt));
 }
 
 // Write a control tuning packet

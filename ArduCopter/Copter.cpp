@@ -552,7 +552,7 @@ void Copter::update_OpenMV(void)
     if(openmv.update() || sim_openmv_new_data) {
         Log_Write_OpenMV();
 
-        if(flightmode->mode_number() != GUIDED)
+        if(flightmode->mode_number() != Mode::Number::GUIDED)
             return;
 
         int16_t target_body_frame_y = (int16_t)openmv.cx - 80;  // QQVGA 160 * 120
@@ -571,7 +571,7 @@ void Copter::update_OpenMV(void)
 
         target.z = -target.z;  // ned to neu
 
-        Vector3f current_pos = inertial_nav.get_position();
+        Vector3f current_pos = inertial_nav.get_position_neu_cm();
         target = target + current_pos;
 
         if(millis() - last_set_pos_target_time_ms > 500) {  // call in 2Hz
