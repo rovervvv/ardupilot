@@ -77,13 +77,19 @@ bool AP_OpenMV::update()
             _cy_temp = data;
             _step = 4;
             break;
-
+            
         case 4:
+            _distance_temp = data;  // 新增：读取 distance_temp
+            _step = 5;
+            break;
+         
+        case 5:
             _step = 0;
-            checksum = _cx_temp + _cy_temp;
+            checksum = _cx_temp + _cy_temp + _distance_temp;  // 修改：校验和包含 distance_temp
             if(checksum == data) {
                 cx = _cx_temp;
                 cy = _cy_temp;
+                distance = _distance_temp;  // 新增：赋值给 distance
                 last_frame_ms = AP_HAL::millis();
                 return true;
             }

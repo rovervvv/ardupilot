@@ -567,7 +567,8 @@ void Copter::update_OpenMV(void)
         const Matrix3f &rotMat = copter.ahrs.get_rotation_body_to_ned();
         v = rotMat * v;
 
-        target = v * 10000.0f;  // distance 100m
+        // target = v * 10000.0f;  // distance 100m
+        target = v * (float)openmv.distance;  // 假设 distance 单位为厘米
 
         target.z = -target.z;  // ned to neu
 

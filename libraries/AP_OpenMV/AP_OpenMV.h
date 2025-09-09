@@ -35,6 +35,7 @@ public:
 
     uint8_t cx;
     uint8_t cy;
+    uint8_t distance;  // 新增的 distance 字段
 
     uint32_t last_frame_ms;
 
@@ -45,4 +46,5 @@ private:
 
     uint8_t _cx_temp;
     uint8_t _cy_temp;
+    uint8_t _distance_temp;  // 新增的 _distance_temp 字段
 };
