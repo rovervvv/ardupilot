@@ -746,9 +746,10 @@ void Copter::one_hz_loop()
     custom_control.set_notch_sample_rate(AP::scheduler().get_filtered_loop_rate_hz());
 #endif
     gcs().send_text(MAV_SEVERITY_CRITICAL,
-                    "OpenMV X:%d Y:%d",
+                    "CanMV X:%d Y:%d Distance:%d",
                     openmv.cx,
-                    openmv.cy);
+                    openmv.cy,
+                    openmv.distance);
 }
 
 void Copter::init_simple_bearing()
