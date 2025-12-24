@@ -558,8 +558,8 @@ void Copter::update_OpenMV(void)
         int16_t target_body_frame_y = (int16_t)openmv.cx - 160;  // QQVGA 160 * 120  newQQVGA  320 * 240
         int16_t target_body_frame_z = (int16_t)openmv.cy - 120;
 
-        float angle_y_deg = target_body_frame_y * 60.0f / 320.0f;
-        float angle_z_deg = target_body_frame_z * 60.0f / 240.0f;
+        float angle_y_deg = target_body_frame_y * 65.0f / 320.0f;
+        float angle_z_deg = target_body_frame_z * 47.0f / 240.0f;
 
         Vector3f v = Vector3f(1.0f, tanf(radians(angle_y_deg)), tanf(radians(angle_z_deg)));
         v = v / v.length();
