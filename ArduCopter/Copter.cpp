@@ -576,6 +576,13 @@ void Copter::update_OpenMV(void)
         target = target + current_pos;
 
         if(millis() - last_set_pos_target_time_ms > 500) {  // call in 2Hz
+
+            // 计算无人机到目标的航向角
+            // Vector3f current_pos = inertial_nav.get_position_neu_cm();
+            // float target_bearing = degrees(atan2f(target.y - current_pos.y, target.x - current_pos.x)); 
+            // // 设置目标位置并指定航向（朝向目标）
+            // mode_guided.set_destination(target, true, target_bearing * 100.0f, false, 0, false);
+
             // wp_nav->set_wp_destination(target, false);
             mode_guided.set_destination(target, false, 0, true, 0, false);
             last_set_pos_target_time_ms= millis();
